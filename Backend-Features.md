@@ -1,42 +1,129 @@
-## Authentication 
-- Register using a phone number, name, surname and a password
-- Phone number confirmation via 4-digit SMS
-- sign in using a phone number and a password
-- reset password using one time 4-digit SMS
+# Software Requirements Specification (SRS) – Backend for Mobile App
 
-## Home
-- Branch Address
-- Banner images (2-3 images)
-- Subscription plans API (title, image, description, price per portion, duration, discounts)
+---
 
-## Cart
-- Subscription details
-- Price and discounts calculation
-- number of persons selection
-- Subscription start date
-- Branch address
+## 1. Introduction
+The backend system will provide APIs and services to support the mobile application. It will handle user authentication, subscription management, menus, and customer profile data. The backend will expose REST (or GraphQL) APIs secured with authentication and authorization.
 
-## Menu 
-- Banner image
-- Title
-- Description
+---
 
-## Daily Menu
-- Date
-- Title
-- Description (list of meals)
-- image
+## 2. System Features
 
-## Personal Info
-- Name, Surname, Phone number Update
-- Password update
+### 2.1 Authentication
+- **Register**
+  - Input: phone number, name, surname, password
+  - Validate phone number uniqueness
+  - Store user data securely with encrypted password
+- **Phone Number Confirmation**
+  - Generate and send a 4-digit SMS code
+  - Verify SMS code before completing registration
+- **Sign In**
+  - Input: phone number + password
+  - JWT-based authentication
+- **Password Reset**
+  - Input: phone number
+  - Send 4-digit SMS OTP
+  - Reset password after OTP verification
 
-## Active Subscription details
-- Title, number of people, duration, cost
-- subscription dates
-- Subscription status (request sent, waiting for the payment, paid, started)
+---
 
-## Contacts
-- Address
-- Phone number
-- Whatsapp number
+### 2.2 Home
+- **Branch Address API**
+  - Returns location(s) of branches
+- **Banner Images API**
+  - Returns 2–3 images to display on the home screen
+- **Subscription Plans API**
+  - Returns list of available subscription plans with fields:
+    - title
+    - image
+    - description
+    - price per portion
+    - duration
+    - discounts
+
+---
+
+### 2.3 Cart
+- **Subscription Details API**
+  - Retrieve selected plan and associated info
+- **Price & Discount Calculation**
+  - Apply pricing rules based on plan, duration, and discounts
+- **Number of Persons Selection**
+  - Store and calculate based on number of persons
+- **Subscription Start Date API**
+  - Store and validate start date
+- **Branch Address API** (reuse from Home)
+
+---
+
+### 2.4 Menu
+- **Menu Data API**
+  - Returns:
+    - Banner image
+    - Title
+    - Description
+
+---
+
+### 2.5 Daily Menu
+- **Daily Menu API**
+  - Fields:
+    - date
+    - title
+    - description (list of meals)
+    - image
+
+---
+
+### 2.6 Personal Info
+- **Update User Info API**
+  - Update name, surname, phone number (with verification)
+- **Update Password API**
+  - Change password (with old password check)
+
+---
+
+### 2.7 Active Subscription Details
+- **Subscription Details API**
+  - Fields:
+    - Title
+    - Number of people
+    - Duration
+    - Cost
+    - Subscription dates (start, end)
+    - Status:
+      - Request sent
+      - Waiting for payment
+      - Paid
+      - Started
+
+---
+
+### 2.8 Contacts
+- **Contacts API**
+  - Returns:
+    - Address
+    - Phone number
+    - WhatsApp number
+
+---
+
+## 3. Non-Functional Requirements
+- **Security:**
+  - All sensitive data encrypted (passwords, tokens)
+  - Secure API endpoints with JWT authentication
+- **Performance:**
+  - Average API response < 300ms
+- **Scalability:**
+  - Support scaling horizontally for increased traffic
+- **Reliability:**
+  - Handle SMS retries and API failures gracefully
+- **Documentation:**
+  - Provide OpenAPI/Swagger for frontend team
+
+---
+
+## 4. Future Extensions
+- Online payment integration (Stripe, Iyzico, etc.)
+- Push notifications
+- Admin dashboard for managing content (banners, menus, subscriptions)
