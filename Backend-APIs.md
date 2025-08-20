@@ -13,10 +13,16 @@
 
 ## 1. Authentication
 - **POST /auth/register** – Register user (phone, name, surname, password)
-- **POST /auth/verify** – Verify 4-digit SMS code
 - **POST /auth/login** – Login with phone + password
 - **POST /auth/logout** – Logout, invalidate token
-- **POST /auth/reset-password** – Request + reset password via OTP
+- **PUT /auth/password** – Update password (old + new)
+- **DELETE /auth/account** – Delete user account and all related data
+
+---
+
+## 2. SMS Verification (3rd Party Twilio?)
+- **POST /sms/send-code** – Send OTP via SMS to a phone number  
+- **POST /sms/verify-code** – Verify OTP code  
 
 ---
 
