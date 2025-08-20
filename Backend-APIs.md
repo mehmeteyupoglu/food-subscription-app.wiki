@@ -26,19 +26,19 @@
 
 ---
 
-## 2. Branch Info (includes contacts)
+## 3. Branch Info 
 - **GET /branch-info** – Returns:
   - Branch address
   - Contact info (phone, WhatsApp)
 
 ---
 
-## 3. Banner Images
+## 4. Banner Images
 - **GET /banners** – Get list of banner images (2–3)
 
 ---
 
-## 4. Plans & Menus
+## 5. Plans & Menus
 - **GET /plans** – Returns subscription plans (title, image, description, price, duration, discounts)
 - **GET /menus** – Returns:
   - Static menu data (banner image, title, description)
@@ -46,7 +46,7 @@
 
 ---
 
-## 5. User Profile
+## 6. User Profile
 - **GET /user** – Get user profile (name, surname, phone)
 - **PUT /user** – Update user profile (name, surname, phone)
 - **PUT /user/password** – Update password (old + new)
@@ -54,7 +54,7 @@
 
 ---
 
-## 6. Subscriptions
+## 7. Subscriptions
 - **POST /subscriptions** – Create new subscription request (price already calculated on frontend)
 - **GET /subscriptions/active** – Get active subscription details
 - **GET /subscriptions/history** – Get past subscriptions
@@ -62,7 +62,7 @@
 
 ---
 
-## 7. Admin / Content Management
+## 8. Admin / Content Management
 *(for internal use, manages all dynamic content)*
 - **POST /admin/content** – Create/update content, with payload type: `plan|menu|daily-menu|banner|branch`
 - **DELETE /admin/content/{id}** – Delete content, type specified in payload
