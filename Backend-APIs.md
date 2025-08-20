@@ -5,6 +5,7 @@
 * (CRUD) MENUS
 * (CRUD) BRANCHES
 * (CRUD) SUBSCRIPTION PLANS
+* (CRUD) USER PROFILE
 
 
 # Backend APIs to Develop
