@@ -65,8 +65,8 @@ The backend system will provide APIs and services to support the mobile applicat
 
 ---
 
-### 2.5 Daily Menu
-- **Daily Menu API**
+### 2.5 Monthly Menu
+- **Monthly Menu API**
   - Fields:
     - date
     - title
