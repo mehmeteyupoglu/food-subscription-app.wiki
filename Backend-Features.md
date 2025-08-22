@@ -67,12 +67,14 @@ The backend system will provide APIs and services to support the mobile applicat
 
 ### 2.5 Monthly Menu
 - **Monthly Menu API**
+  - Monthly menu should have a list of menu items depending on the number of days within a month
+  - Menu Item shall have the following fields
   - Fields:
     - date
     - title
     - description (list of meals)
     - image
-- Monthly menu should have a list of menu items depending on the number of days within a month
+    - main course, soup, side dish 1, side dish 2, notes
 
 ---
 
