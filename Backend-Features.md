@@ -72,6 +72,7 @@ The backend system will provide APIs and services to support the mobile applicat
     - title
     - description (list of meals)
     - image
+- Monthly menu should have a list of menu items depending on the number of days within a month
 
 ---
 
